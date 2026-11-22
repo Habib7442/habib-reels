@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="306 314 620 620" fill="none">
+  <!-- Reels mark, vectorised from public/brand/reels-logo-source.webp (coordinates in the source's 1254px space) -->
+  <defs>
+    <!-- transparent gap between the back card and the front card -->
+    <mask id="reels-gap" maskUnits="userSpaceOnUse" x="306" y="314" width="620" height="620">
+      <rect x="306" y="314" width="620" height="620" fill="#fff"/>
+      <rect x="452" y="404" width="428" height="538" rx="106" fill="#000"/>
+    </mask>
+    <clipPath id="reels-inner">
+      <rect x="509" y="461" width="314" height="424" rx="52"/>
+    </clipPath>
+  </defs>
+  <g mask="url(#reels-gap)">
+    <rect width="357" height="480" rx="62" transform="translate(376 402) rotate(-10.5)" fill="#1DA75A"/>
+  </g>
+  <rect x="475" y="427" width="382" height="492" rx="84" fill="#141414"/>
+  <circle cx="756.5" cy="515" r="30" fill="#F4F2EC"/>
+  <path d="M612 578 L720 640 L612 701 Z" fill="#F4F2EC" stroke="#F4F2EC" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M480 900 L480 876 L596 778 L650 822 L740 739 L850 840 L850 900 Z" fill="#1DA75A" stroke="#1DA75A" stroke-width="16" stroke-linejoin="round" clip-path="url(#reels-inner)"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="306 314 620 620" fill="none">
+  <!-- Favicon: the Reels mark without the sun and mountains (they blur at 16-32 px), bigger play button -->
+  <defs>
+    <mask id="gap" maskUnits="userSpaceOnUse" x="306" y="314" width="620" height="620">
+      <rect x="306" y="314" width="620" height="620" fill="#fff"/>
+      <rect x="448" y="400" width="436" height="546" rx="108" fill="#000"/>
+    </mask>
+  </defs>
+  <g mask="url(#gap)">
+    <rect width="357" height="480" rx="62" transform="translate(376 402) rotate(-10.5)" fill="#1DA75A"/>
+  </g>
+  <rect x="475" y="427" width="382" height="492" rx="84" fill="#141414"/>
+  <path d="M614 590 L748 673 L614 756 Z" fill="#F4F2EC" stroke="#F4F2EC" stroke-width="28" stroke-linejoin="round"/>
+</svg>
