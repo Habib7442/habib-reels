@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Editor } from "@/components/editor/editor";
 import { Logo } from "@/components/site/logo";
+import { pageMetadata } from "@/lib/seo";
 import { catalog, getTemplateInfo } from "@/remotion/catalog";
 
 export function generateStaticParams(): { id: string }[] {
@@ -14,7 +15,12 @@ export function generateStaticParams(): { id: string }[] {
 export async function generateMetadata(props: PageProps<"/templates/[id]">): Promise<Metadata> {
   const { id } = await props.params;
   const template = getTemplateInfo(id);
-  return { title: template ? `${template.name} — Reels` : "Template not found — Reels" };
+  if (!template) return { title: "Template not found", robots: { index: false } };
+  return pageMetadata({
+    title: `${template.name} — photo reel template`,
+    description: `${template.description} Add ${template.minPhotos}–${template.maxPhotos} photos and download an HD vertical video for Instagram Reels, YouTube Shorts and TikTok. Free, made in your browser.`,
+    path: `/templates/${template.id}`,
+  });
 }
 
 /**

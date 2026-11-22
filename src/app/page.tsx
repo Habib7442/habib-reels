@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
+import { JsonLd } from "@/components/site/json-ld";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, pageMetadata, webApplicationJsonLd } from "@/lib/seo";
 import { Download, ImagePlus, LayoutTemplate } from "lucide-react";
 import { GalleryGrid } from "@/components/gallery/gallery-grid";
 import { IntroColumn } from "@/components/gallery/intro-column";
@@ -8,6 +11,14 @@ import { Topbar } from "@/components/site/topbar";
 import { catalog, parseCategory } from "@/remotion/catalog";
 
 const FIRST_TEMPLATE = `/templates/${catalog[0].id}`;
+
+/** ?category= views canonicalise to "/" so Google doesn't index filter duplicates. */
+export const metadata: Metadata = pageMetadata({
+  title: DEFAULT_TITLE,
+  absoluteTitle: true,
+  description: DEFAULT_DESCRIPTION,
+  path: "/",
+});
 
 const STEPS = [
   { icon: LayoutTemplate, title: "Pick a template", text: "Choose a motion style you like." },
@@ -41,6 +52,7 @@ async function FilteredGallery({ searchParams }: { searchParams: Promise<Record<
 export default function Home(props: PageProps<"/">) {
   return (
     <>
+      <JsonLd data={webApplicationJsonLd()} />
       <Suspense fallback={<GalleryView category={null} />}>
         <FilteredGallery searchParams={props.searchParams} />
       </Suspense>
