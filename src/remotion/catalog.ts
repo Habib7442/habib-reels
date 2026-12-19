@@ -79,5 +79,14 @@ export const categories: string[] = [...new Set(catalog.map((t) => t.category))]
 export const parseCategory = (value: unknown): string | null =>
   typeof value === "string" && categories.includes(value) ? value : null;
 
+/** Templates per gallery page (prompts/gallery-pagination.md). */
+export const PAGE_SIZE = 12;
+
+/** `?page=` value → 1…totalPages. Anything invalid or out of range means page 1. */
+export const parsePage = (value: unknown, totalPages: number): number => {
+  const n = typeof value === "string" && /^\d+$/.test(value) ? Number(value) : NaN;
+  return Number.isInteger(n) && n >= 1 && n <= totalPages ? n : 1;
+};
+
 /** Video format shared by every template (AGENTS.md §7). */
 export const VIDEO = { width: 1080, height: 1920, fps: 30 } as const;

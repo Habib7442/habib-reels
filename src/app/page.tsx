@@ -27,7 +27,7 @@ const STEPS = [
 ];
 
 /** Topbar + sticky intro column + template grid (layout from vibrant.design). */
-function GalleryView({ category }: { category: string | null }) {
+function GalleryView({ category, page }: { category: string | null; page?: unknown }) {
   return (
     <>
       <Topbar active={category} />
@@ -36,17 +36,17 @@ function GalleryView({ category }: { category: string | null }) {
           <IntroColumn />
         </aside>
         <section id="templates" aria-label="Templates" className="scroll-mt-24">
-          <GalleryGrid category={category} />
+          <GalleryGrid category={category} page={page} />
         </section>
       </div>
     </>
   );
 }
 
-/** Reads ?category= inside <Suspense> (Next 16 Cache Components); the "All" view is the static fallback. */
+/** Reads ?category= and ?page= inside <Suspense> (Next 16 Cache Components); the "All" view is the static fallback. */
 async function FilteredGallery({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { category } = await searchParams;
-  return <GalleryView category={parseCategory(category)} />;
+  const { category, page } = await searchParams;
+  return <GalleryView category={parseCategory(category)} page={page} />;
 }
 
 export default function Home(props: PageProps<"/">) {
