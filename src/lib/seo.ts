@@ -3,10 +3,11 @@ import type { Metadata } from "next";
 /** Single source of truth for SEO (prompts/seo.md). Every page builds its metadata from here. */
 
 /** The brand name and domain live only here (prompts/rename-templatebook.md). */
-export const SITE_URL = "https://templatebook.site";
+// www is the primary domain in Vercel (templatebook.site redirects to it), so canonical URLs use www.
+export const SITE_URL = "https://www.templatebook.site";
 export const SITE_NAME = "Templatebook";
-/** "templatebook.site", shown on share images */
-export const SITE_DOMAIN = new URL(SITE_URL).host;
+/** "templatebook.site", shown on share images (without www, it reads cleaner) */
+export const SITE_DOMAIN = new URL(SITE_URL).host.replace(/^www\./, "");
 export const AUTHOR = { name: "Habib Tanwir", url: "https://www.habibtanwir.com/" } as const;
 
 export const DEFAULT_TITLE = `${SITE_NAME} — Turn your photos into a video, free`;
