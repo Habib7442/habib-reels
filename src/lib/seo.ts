@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 
 /** Single source of truth for SEO (prompts/seo.md). Every page builds its metadata from here. */
 
-export const SITE_URL = "https://reels.habibtanwir.com";
-export const SITE_NAME = "Reels";
+/** The brand name and domain live only here (prompts/rename-templatebook.md). */
+export const SITE_URL = "https://templatebook.site";
+export const SITE_NAME = "Templatebook";
+/** "templatebook.site", shown on share images */
+export const SITE_DOMAIN = new URL(SITE_URL).host;
 export const AUTHOR = { name: "Habib Tanwir", url: "https://www.habibtanwir.com/" } as const;
 
-export const DEFAULT_TITLE = "Reels — Turn your photos into a video, free";
+export const DEFAULT_TITLE = `${SITE_NAME} — Turn your photos into a video, free`;
 export const DEFAULT_DESCRIPTION =
   "Pick a template, drop in your photos and get an HD vertical video for Instagram Reels, YouTube Shorts and TikTok. Free, no sign-up, and your photos never leave your device.";
 
@@ -47,7 +50,7 @@ export const rootMetadata: Metadata = {
 };
 
 type PageSeo = {
-  /** Shown in the tab and in Google. `absoluteTitle` skips the "· Reels" suffix. */
+  /** Shown in the tab and in Google. `absoluteTitle` skips the "· <site name>" suffix. */
   title: string;
   absoluteTitle?: boolean;
   description: string;

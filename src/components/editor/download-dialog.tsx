@@ -6,6 +6,7 @@ import { pill } from "@/components/site/pill";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 import { checkRenderSupport, renderVideo } from "@/lib/render-video";
+import { SITE_NAME } from "@/lib/seo";
 
 type Phase =
   | { kind: "preparing" }
@@ -26,7 +27,7 @@ type Props = {
 const triggerDownload = (url: string, templateId: string): void => {
   const a = document.createElement("a");
   a.href = url;
-  a.download = `reels-${templateId.replace(/^t\d+-/, "")}.mp4`;
+  a.download = `${SITE_NAME.toLowerCase()}-${templateId.replace(/^t\d+-/, "")}.mp4`;
   document.body.appendChild(a);
   a.click();
   a.remove();

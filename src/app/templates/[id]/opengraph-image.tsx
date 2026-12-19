@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
 import { OG_SIZE, renderOgCard } from "@/lib/og-card";
 import { catalog, getTemplateInfo } from "@/remotion/catalog";
+import { SITE_NAME } from "@/lib/seo";
 
-export const alt = "Reels photo reel template";
+export const alt = `${SITE_NAME} photo reel template`;
 export const size = OG_SIZE;
 export const contentType = "image/png";
 

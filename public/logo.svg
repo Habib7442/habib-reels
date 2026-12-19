@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="306 314 620 620" fill="none">
-  <!-- Reels mark, vectorised from public/brand/reels-logo-source.webp (coordinates in the source's 1254px space) -->
+  <!-- Templatebook logo mark, vectorised from public/brand/reels-logo-source.webp (coordinates in the source's 1254px space) -->
   <defs>
     <!-- transparent gap between the back card and the front card -->
     <mask id="reels-gap" maskUnits="userSpaceOnUse" x="306" y="314" width="620" height="620">

@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ReactNode } from "react";
 import { ImageResponse } from "next/og";
+import { SITE_DOMAIN, SITE_NAME } from "@/lib/seo";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -55,7 +56,7 @@ export function renderOgCard({ eyebrow, headline, subtitle, photos }: Card): Ima
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders plain <img> */}
             <img src={logo} width={52} height={52} alt="" />
-            <div style={{ fontSize: 38, fontWeight: 700, color: INK, letterSpacing: -1 }}>Reels</div>
+            <div style={{ fontSize: 38, fontWeight: 700, color: INK, letterSpacing: -1 }}>{SITE_NAME}</div>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
@@ -68,7 +69,7 @@ export function renderOgCard({ eyebrow, headline, subtitle, photos }: Card): Ima
             <div style={{ display: "flex", fontSize: 26, fontWeight: 500, color: MUTED, lineHeight: 1.4 }}>{subtitle}</div>
           </div>
 
-          <div style={{ display: "flex", fontSize: 22, fontWeight: 500, color: MUTED }}>reels.habibtanwir.com</div>
+          <div style={{ display: "flex", fontSize: 22, fontWeight: 500, color: MUTED }}>{SITE_DOMAIN}</div>
         </div>
 
         {/* right: phone with a 2×2 photo grid */}

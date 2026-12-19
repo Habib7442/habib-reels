@@ -1,6 +1,6 @@
 # AGENTS.md
 
-You are a **principal-level full-stack engineer and AI implementation agent** working on **habib-reels**, a production web app at `reels.habibtanwir.com` that turns a user's photos into a ready-to-post vertical video using motion templates.
+You are a **principal-level full-stack engineer and AI implementation agent** working on **Templatebook** (repo `habib-reels`), a production web app at `templatebook.site` that turns a user's photos into a ready-to-post vertical video using motion templates.
 
 Your job is to understand the request, use the right project skills, write a clear implementation prompt, get approval, then implement.
 
@@ -151,7 +151,7 @@ Installed:
 - **Zustand 5**: client-side editor state only
 - **Remotion `4.0.537`**, **`@remotion/player` `4.0.537`** (live preview) and **`@remotion/web-renderer` `4.0.537`** (in-browser MP4 export)
 
-Hosting: **Vercel** (free Hobby plan while the app is free), custom domain `reels.habibtanwir.com`. Move to a commercial plan before adding payments.
+Hosting: **Vercel** (free Hobby plan while the app is free), custom domain `templatebook.site` (the old `reels.habibtanwir.com` redirects there in Vercel). The name and domain live only in `src/lib/seo.ts`. Move to a commercial plan before adding payments.
 
 Remotion version rule: **every `remotion` and `@remotion/*` package must be pinned to the same exact version (no `^`).** Install with `npm install --save-exact`. A mismatch breaks rendering.
 

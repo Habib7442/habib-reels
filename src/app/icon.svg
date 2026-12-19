@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="306 314 620 620" fill="none">
-  <!-- Favicon: the Reels mark without the sun and mountains (they blur at 16-32 px), bigger play button -->
+  <!-- Favicon: the logo mark without the sun and mountains (they blur at 16-32 px), bigger play button -->
   <defs>
     <mask id="gap" maskUnits="userSpaceOnUse" x="306" y="314" width="620" height="620">
       <rect x="306" y="314" width="620" height="620" fill="#fff"/>

@@ -1,6 +1,6 @@
-# habib-reels
+# Templatebook
 
-Turn your photos into a ready-to-post vertical video (1080×1920) with motion templates. Live at `reels.habibtanwir.com` (coming soon).
+Turn your photos into a ready-to-post vertical video (1080×1920) with motion templates. Live at [templatebook.site](https://templatebook.site). Repo name: `habib-reels`.
 
 - Pick a template, add photos, and the preview plays instantly in the browser.
 - **Download** renders the MP4 right in the browser with Remotion's web renderer: no upload, no server, free.
