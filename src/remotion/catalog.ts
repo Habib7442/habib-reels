@@ -10,7 +10,12 @@ export type TemplateInfo = {
   maxPhotos: number;
   /** sample photos for gallery previews and to fill empty slots in the editor */
   demoPhotos: string[];
+  /** frame the gallery tile starts on (a good-looking frame, not the empty frame 0) */
+  posterFrame: number;
 };
+
+/** The 4 photos we own (t01's). New templates share them until they get their own (prompts/more-templates.md). */
+const T01_PHOTOS = [1, 2, 3, 4].map((n) => `/assets/templates/t01-summer-grid/0${n}.jpg`);
 
 export const catalog: TemplateInfo[] = [
   {
@@ -20,7 +25,48 @@ export const catalog: TemplateInfo[] = [
     category: "Fashion",
     minPhotos: 4,
     maxPhotos: 12,
-    demoPhotos: [1, 2, 3, 4].map((n) => `/assets/templates/t01-summer-grid/0${n}.jpg`),
+    demoPhotos: T01_PHOTOS,
+    posterFrame: 70,
+  },
+  {
+    id: "t02-polaroid-stack",
+    name: "Polaroid Stack",
+    description: "Instant-photo prints drop onto the table one by one and pile up into a stack.",
+    category: "Memories",
+    minPhotos: 3,
+    maxPhotos: 12,
+    demoPhotos: T01_PHOTOS,
+    posterFrame: 105,
+  },
+  {
+    id: "t03-window-zoom",
+    name: "Window Zoom",
+    description: "Each photo opens as a framed window, then grows to fill the screen like flying through a door.",
+    category: "Travel",
+    minPhotos: 3,
+    maxPhotos: 12,
+    demoPhotos: T01_PHOTOS,
+    posterFrame: 62,
+  },
+  {
+    id: "t04-shutter",
+    name: "Shutter",
+    description: "Clean editorial cuts: every photo slides in as strips, like blinds, then drifts slowly.",
+    category: "Minimal",
+    minPhotos: 3,
+    maxPhotos: 12,
+    demoPhotos: T01_PHOTOS,
+    posterFrame: 63,
+  },
+  {
+    id: "t05-quick-cuts",
+    name: "Quick Cuts",
+    description: "Fast punchy cuts with a flash on every photo, then they all pop into a grid.",
+    category: "Lifestyle",
+    minPhotos: 4,
+    maxPhotos: 12,
+    demoPhotos: T01_PHOTOS,
+    posterFrame: 95,
   },
 ];
 

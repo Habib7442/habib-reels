@@ -250,6 +250,7 @@ Common traps:
 - Rendering slows down when the tab is in the background. The dialog tells users to keep the tab open.
 - An aborted `renderMediaOnWeb` may settle late or not at all. Never rely on its promise to unlock the UI; unlock on dialog close.
 - In `next dev`, React Strict Mode makes Remotion's `<Img>` log `EncodingError: The source image cannot be decoded`. It's dev-only and harmless; production has none.
+- The web renderer (4.0.537) draws `radial-gradient(circle at …)` as black, and draws no CSS `border` on an element that clips a photo with `overflow: hidden`. Use linear gradients, and build frames from a coloured box with the photo inset inside it.
 - Large phone photos (10 MB+) make previews slow. Resize on the client before using them. HEIC isn't supported in v1, so show a clear error.
 
 ---

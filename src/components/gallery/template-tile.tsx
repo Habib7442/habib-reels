@@ -12,7 +12,7 @@ export function TemplateTile({ template }: { template: TemplateInfo }) {
         aria-label={`${template.name}: use this template`}
         className="group relative block overflow-hidden rounded-[10px] bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/60"
       >
-        <TemplatePlayer templateId={template.id} photos={template.demoPhotos} playWhenVisible initialFrame={70} />
+        <TemplatePlayer templateId={template.id} photos={template.demoPhotos} playWhenVisible initialFrame={template.posterFrame} />
         {/* the Player captures clicks; this layer keeps the whole tile a link */}
         <span className="absolute inset-0" aria-hidden />
         <span
