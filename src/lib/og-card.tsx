@@ -32,11 +32,22 @@ type Card = {
   photos: string[];
 };
 
+const FALLBACK_OG_PHOTOS = [1, 2, 3, 4].map((n) => `/assets/templates/t01-summer-grid/0${n}.jpg`);
+
+const mimeFor = (path: string): string | null => {
+  if (path.endsWith(".png")) return "image/png";
+  if (path.endsWith(".jpg") || path.endsWith(".jpeg")) return "image/jpeg";
+  return null;
+};
+
 export function renderOgCard({ eyebrow, headline, subtitle, photos }: Card): ImageResponse {
   const medium = fontFile(500);
   const bold = fontFile(700);
   const logo = publicDataUri("/logo.svg", "image/svg+xml");
-  const photoUris = photos.slice(0, 4).map((p) => publicDataUri(p, "image/jpeg"));
+  // Satori (next/og) only supports PNG/JPEG/GIF/SVG, not WebP; fall back to JPEG demo photos for OG cards.
+  const supported = photos.filter((p) => mimeFor(p) !== null);
+  const ogPhotos = (supported.length > 0 ? supported : FALLBACK_OG_PHOTOS).slice(0, 4);
+  const photoUris = ogPhotos.map((p) => publicDataUri(p, mimeFor(p) ?? "image/jpeg"));
 
   return new ImageResponse(
     (

@@ -20,6 +20,8 @@ export type TemplateInfo = {
 
 /** The 4 photos we own (t01's). New templates share them until they get their own (prompts/more-templates.md). */
 const T01_PHOTOS = [1, 2, 3, 4].map((n) => `/assets/templates/t01-summer-grid/0${n}.jpg`);
+const T02_PHOTOS = [1, 2, 3, 4].map((n) => `/assets/templates/t02-polaroid-stack/0${n}.webp`);
+const T03_PHOTOS = [1, 2, 3, 4].map((n) => `/assets/templates/t03-window-zoom/0${n}.webp`);
 
 export const catalog: TemplateInfo[] = [
   {
@@ -41,7 +43,7 @@ export const catalog: TemplateInfo[] = [
     category: "Memories",
     minPhotos: 3,
     maxPhotos: 12,
-    demoPhotos: T01_PHOTOS,
+    demoPhotos: T02_PHOTOS,
     posterFrame: 105,
     bestFor: "trip memories, birthdays, friends and family moments",
     updated: "2026-12-19",
@@ -53,7 +55,7 @@ export const catalog: TemplateInfo[] = [
     category: "Travel",
     minPhotos: 3,
     maxPhotos: 12,
-    demoPhotos: T01_PHOTOS,
+    demoPhotos: T03_PHOTOS,
     posterFrame: 62,
     bestFor: "travel diaries, city walks, holidays and new places",
     updated: "2026-12-19",
