@@ -7,6 +7,7 @@ import type { CSSProperties, FC } from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { ease, tween } from "../../easings";
 import { Photo } from "../../shared/photo";
+import { TRANS, SLOT, STRIPS, STRIP_STAGGER, STRIP_FRAMES, startOf, shutterDuration } from "./timing";
 
 const WIDTH = 1080;
 const HEIGHT = 1920;
@@ -22,20 +23,8 @@ export const shutterDefaults: Omit<ShutterProps, "photos"> = {
   bg: "#141414",
 };
 
-// ---- timeline (frames at 30 fps) ----
-const TRANS = 18; // strips slide in
-const HOLD = 36; // photo holds with a Ken Burns move
-const SLOT = TRANS + HOLD;
-const END_EXTRA = 20; // the last photo holds a little longer
-const STRIPS = 6;
-const STRIP_STAGGER = 1.2;
-const STRIP_FRAMES = TRANS - STRIP_STAGGER * (STRIPS - 1); // each strip's own slide
-
-const startOf = (i: number): number => i * SLOT;
-
-/** 3 photos = 182 frames (6.1 s), 12 photos = 668 frames (22.3 s). */
-export const shutterDuration = (photoCount: number): number =>
-  photoCount > 0 ? photoCount * SLOT + END_EXTRA : 90;
+// ---- timeline: see ./timing.ts ----
+export { shutterDuration };
 
 /** even photos: vertical strips from the top; odd photos: horizontal strips from the left */
 const isVertical = (i: number): boolean => i % 2 === 0;

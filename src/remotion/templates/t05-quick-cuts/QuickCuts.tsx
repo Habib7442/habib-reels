@@ -6,6 +6,7 @@ import type { FC } from "react";
 import { AbsoluteFill, spring, useCurrentFrame } from "remotion";
 import { ease, tween } from "../../easings";
 import { Photo } from "../../shared/photo";
+import { POP_STAGGER, cutStart, cutsEnd, quickCutsDuration } from "./timing";
 
 const WIDTH = 1080;
 const HEIGHT = 1920;
@@ -25,19 +26,8 @@ export const quickCutsDefaults: Omit<QuickCutsProps, "photos"> = {
   flash: "#ffffff",
 };
 
-// ---- timeline (frames at 30 fps) ----
-const LEAD = 8; // the first photo stays a little longer
-const CUT = 14; // each photo on screen
-const POP_STAGGER = 3; // grid tiles pop in one after another
-const POP_SETTLE = 18;
-const END_HOLD = 50;
-
-const cutStart = (i: number): number => (i === 0 ? 0 : LEAD + i * CUT);
-const cutsEnd = (n: number): number => LEAD + n * CUT;
-
-/** 4 photos = 144 frames (4.8 s), 12 photos = 280 frames (9.3 s). */
-export const quickCutsDuration = (photoCount: number): number =>
-  photoCount > 0 ? cutsEnd(photoCount) + photoCount * POP_STAGGER + POP_SETTLE + END_HOLD : 90;
+// ---- timeline: see ./timing.ts ----
+export { quickCutsDuration };
 
 // ---- grid geometry ----
 const GAP = 12;

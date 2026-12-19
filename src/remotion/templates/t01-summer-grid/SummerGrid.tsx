@@ -8,6 +8,7 @@
 import type { CSSProperties, FC } from "react";
 import { AbsoluteFill, Img, interpolate, useCurrentFrame } from "remotion";
 import { ease, tween } from "../../easings";
+import { GRID_FRAMES, TRANS, HOLD, UNFOLD, startOf, summerGridDuration } from "./timing";
 
 export const WIDTH = 1080; // keep in sync with VIDEO in ../../catalog.ts
 export const HEIGHT = 1920;
@@ -30,18 +31,8 @@ export const summerGridDefaults: Omit<SummerGridProps, "photos"> = {
   focus: "50% 35%",
 };
 
-// ---- timeline (frames at 30 fps) ----
-const GRID_FRAMES = 144; // finished grid holds until the first full-screen photo
-const TRANS = 14; // frames per transition
-const HOLD = 30; // frames each full-screen photo holds
-const LAST_HOLD = 50; // the last photo holds a bit longer
-const UNFOLD = 42; // grid tile reveal length
-
-const startOf = (i: number): number => GRID_FRAMES + i * (TRANS + HOLD);
-
-/** Video length for a given photo count. 4 photos = 340 frames ≈ 11.3 s. */
-export const summerGridDuration = (photoCount: number): number =>
-  photoCount > 0 ? startOf(photoCount - 1) + TRANS + LAST_HOLD : GRID_FRAMES + 30;
+// ---- timeline: see ./timing.ts ----
+export { summerGridDuration };
 
 // ---------------------------------------------------------------------------------------------
 

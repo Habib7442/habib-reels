@@ -6,6 +6,7 @@ import type { FC } from "react";
 import { AbsoluteFill, random, spring, useCurrentFrame } from "remotion";
 import { tween } from "../../easings";
 import { Photo } from "../../shared/photo";
+import { startOf, polaroidStackDuration } from "./timing";
 
 const WIDTH = 1080;
 const HEIGHT = 1920;
@@ -25,17 +26,8 @@ export const polaroidStackDefaults: Omit<PolaroidStackProps, "photos"> = {
   paper: "#ffffff",
 };
 
-// ---- timeline (frames at 30 fps) ----
-const LEAD = 10; // empty table before the first print
-const EVERY = 34; // a new print every ~1.1 s
-const LAND = 24; // a print takes this long to land
-const END_HOLD = 50;
-
-const startOf = (i: number): number => LEAD + i * EVERY;
-
-/** 3 photos = 152 frames (5.1 s), 12 photos = 458 frames (15.3 s). */
-export const polaroidStackDuration = (photoCount: number): number =>
-  photoCount > 0 ? startOf(photoCount - 1) + LAND + END_HOLD : 90;
+// ---- timeline: see ./timing.ts ----
+export { polaroidStackDuration };
 
 // ---- print geometry ----
 const CARD_W = 820;

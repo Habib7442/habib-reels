@@ -2,14 +2,21 @@ import type { MetadataRoute } from "next";
 import { catalog } from "@/remotion/catalog";
 import { abs } from "@/lib/seo";
 
-/** Home + every template page. New templates in catalog.ts are added automatically. */
+/** Newest template change, used as the home page's lastmod. */
+const latest = catalog.map((t) => t.updated).sort().at(-1);
+
+/** Home, About, Privacy and every template page. New templates in catalog.ts are added automatically. */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: abs("/"), changeFrequency: "weekly", priority: 1 },
+    { url: abs("/"), lastModified: latest, changeFrequency: "weekly", priority: 1, images: [abs("/opengraph-image")] },
     ...catalog.map((t) => ({
       url: abs(`/templates/${t.id}`),
+      lastModified: t.updated,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+      images: [abs(`/templates/${t.id}/opengraph-image`)],
     })),
+    { url: abs("/about"), lastModified: "2026-12-19", changeFrequency: "yearly", priority: 0.4 },
+    { url: abs("/privacy"), lastModified: "2026-12-19", changeFrequency: "yearly", priority: 0.3 },
   ];
 }

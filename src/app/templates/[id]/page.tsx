@@ -4,9 +4,12 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Editor } from "@/components/editor/editor";
+import { Footer } from "@/components/site/footer";
+import { JsonLd } from "@/components/site/json-ld";
 import { Logo } from "@/components/site/logo";
-import { pageMetadata } from "@/lib/seo";
-import { catalog, getTemplateInfo } from "@/remotion/catalog";
+import { TemplateAbout, templateFaq, templateSteps, templateSummary } from "@/components/templates/template-about";
+import { SITE_NAME, abs, breadcrumbJsonLd, faqJsonLd, howToJsonLd, pageMetadata } from "@/lib/seo";
+import { catalog, getTemplateInfo, type TemplateInfo } from "@/remotion/catalog";
 
 export function generateStaticParams(): { id: string }[] {
   return catalog.map((t) => ({ id: t.id }));
@@ -43,6 +46,10 @@ export default function TemplatePage(props: PageProps<"/templates/[id]">) {
           <TemplateEditor params={props.params} />
         </Suspense>
       </main>
+      {/* clears the fixed mobile download bar */}
+      <div className="pb-20 lg:pb-0">
+        <Footer />
+      </div>
     </>
   );
 }
@@ -51,7 +58,48 @@ async function TemplateEditor({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const template = getTemplateInfo(id);
   if (!template) notFound();
-  return <Editor template={template} />;
+  return (
+    <>
+      <TemplateJsonLd template={template} />
+      <Editor template={template} />
+      <TemplateAbout template={template} />
+    </>
+  );
+}
+
+/** Breadcrumbs, the template as a CreativeWork, how to use it, and its FAQ (same data as the visible copy). */
+function TemplateJsonLd({ template: t }: { template: TemplateInfo }) {
+  const path = `/templates/${t.id}`;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([["Templates", "/"], [t.name, path]])} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: `${t.name} — photo reel template`,
+          description: templateSummary(t),
+          url: abs(path),
+          image: abs(`${path}/opengraph-image`),
+          genre: t.category,
+          keywords: `${t.name}, ${t.category}, reel template, photo to video, Instagram Reels, YouTube Shorts, TikTok`,
+          isAccessibleForFree: true,
+          inLanguage: "en",
+          dateModified: t.updated,
+          publisher: { "@id": `${abs("/")}#organization` },
+        }}
+      />
+      <JsonLd
+        data={howToJsonLd({
+          name: `How to make a ${t.name} video with ${SITE_NAME}`,
+          description: templateSummary(t),
+          steps: templateSteps(t),
+          totalTime: "PT2M",
+        })}
+      />
+      <JsonLd data={faqJsonLd(templateFaq(t))} />
+    </>
+  );
 }
 
 /** Same layout as the editor, so nothing jumps when it streams in. */

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Check, ChevronRight } from "lucide-react";
 import { pill } from "@/components/site/pill";
 import { PrivacyNote } from "@/components/site/privacy-note";
+import { DEFINITION } from "@/lib/seo";
 import { catalog } from "@/remotion/catalog";
 import { SurpriseButton } from "./surprise-button";
 
@@ -36,8 +37,7 @@ export function IntroColumn() {
         </span>
       </h1>
       <p className="mt-4 max-w-[520px] text-base leading-relaxed text-muted-foreground">
-        Pick a template, drop in your photos and watch your video play instantly. Download it in HD and post it
-        anywhere.
+        {DEFINITION}
       </p>
 
       <div className="mt-6 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row lg:w-full lg:flex-col">

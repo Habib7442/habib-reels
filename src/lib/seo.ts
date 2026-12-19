@@ -8,7 +8,6 @@ export const SITE_URL = "https://www.templatebook.site";
 export const SITE_NAME = "Templatebook";
 /** "templatebook.site", shown on share images (without www, it reads cleaner) */
 export const SITE_DOMAIN = new URL(SITE_URL).host.replace(/^www\./, "");
-export const AUTHOR = { name: "Habib Tanwir", url: "https://www.habibtanwir.com/" } as const;
 
 export const DEFAULT_TITLE = `${SITE_NAME} — Turn your photos into a video, free`;
 export const DEFAULT_DESCRIPTION =
@@ -35,8 +34,8 @@ export const rootMetadata: Metadata = {
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
   keywords: KEYWORDS,
-  authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
-  creator: AUTHOR.name,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
@@ -48,6 +47,7 @@ export const rootMetadata: Metadata = {
   twitter: { card: "summary_large_image", title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION },
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
+  verification: verificationMetadata(),
 };
 
 type PageSeo = {
@@ -87,6 +87,146 @@ export function webApplicationJsonLd(): Record<string, unknown> {
     browserRequirements: "Requires a modern browser with WebCodecs (Chrome, Edge, Firefox, Safari 26+)",
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    author: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.url },
+    author: { "@id": `${SITE_URL}/#organization` },
+  };
+}
+
+// --- GEO / AEO (prompts/seo-geo-aeo.md) ---------------------------------------------------------
+
+/** One quotable sentence that says what the site is. Shown under the home H1 and used in llms.txt. */
+export const DEFINITION = `${SITE_NAME} is a free online reel maker: pick a motion template, add your photos and download a 1080×1920 MP4 for Instagram Reels, YouTube Shorts or TikTok, with no sign-up, no watermark and nothing uploaded.`;
+
+export type FaqItem = { q: string; a: string };
+
+/** Home page FAQ. The visible FAQ and the FAQPage schema both read this, so they never disagree. */
+export const HOME_FAQ: FaqItem[] = [
+  {
+    q: `Is ${SITE_NAME} free?`,
+    a: "Yes. Every template is free to use and download, with no sign-up and no watermark on your video.",
+  },
+  {
+    q: "Do I need an account?",
+    a: "No. Open a template, add your photos and download. There's nothing to sign up for.",
+  },
+  {
+    q: "Are my photos uploaded anywhere?",
+    a: "No. Your photos stay on your device. The preview and the final video are both made inside your browser, and nothing is uploaded or saved on our servers.",
+  },
+  {
+    q: "What video size and format do I get?",
+    a: "An MP4 (H.264) at 1080×1920 pixels, the 9:16 vertical size used by Instagram Reels, YouTube Shorts and TikTok, at 30 frames per second.",
+  },
+  {
+    q: "Can I add music?",
+    a: "Videos are silent on purpose, so you can add trending audio inside Instagram, TikTok or YouTube when you post.",
+  },
+  {
+    q: "How many photos can I use?",
+    a: "Between 3 and 12, depending on the template. JPG, PNG and WebP photos up to 15 MB work. iPhone HEIC photos aren't supported yet.",
+  },
+  {
+    q: "Which browsers work?",
+    a: `The preview works in any modern browser. Downloading needs a browser that can encode video, such as recent Chrome, Edge or Firefox. If yours can't, ${SITE_NAME} tells you before it starts.`,
+  },
+  {
+    q: "How long does it take to make the video?",
+    a: "Usually under a minute on a recent computer. Keep the tab open while it's being made; background tabs are slower.",
+  },
+];
+
+/** The three steps, shared by "How it works" and the HowTo schema. */
+export const HOW_TO_STEPS: { name: string; text: string }[] = [
+  { name: "Pick a template", text: "Choose a motion style you like from the template gallery." },
+  { name: "Add your photos", text: "Drop in your photos. The preview plays instantly, and you can reorder or remove photos." },
+  { name: "Download", text: "Click Download to get a 1080×1920 MP4, ready to post as a Reel, Short or TikTok." },
+];
+
+/** Square brand image for Organization.logo (Google wants a raster image, at least 112×112). */
+const LOGO_URL = abs("/apple-icon.png");
+
+/** Site-wide: who runs the site. Rendered in the root layout. */
+export function organizationJsonLd(): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: LOGO_URL,
+    description: DEFINITION,
+  };
+}
+
+/** Site-wide: the website itself. Rendered in the root layout. */
+export function websiteJsonLd(): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    description: DEFAULT_DESCRIPTION,
+    inLanguage: "en",
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
+}
+
+export function faqJsonLd(items: FaqItem[]): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((it) => ({
+      "@type": "Question",
+      name: it.q,
+      acceptedAnswer: { "@type": "Answer", text: it.a },
+    })),
+  };
+}
+
+export function howToJsonLd({
+  name,
+  description,
+  steps,
+  totalTime,
+}: {
+  name: string;
+  description: string;
+  steps: { name: string; text: string }[];
+  /** ISO 8601 duration, e.g. "PT2M" */
+  totalTime?: string;
+}): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name,
+    description,
+    ...(totalTime ? { totalTime } : {}),
+    estimatedCost: { "@type": "MonetaryAmount", currency: "USD", value: "0" },
+    step: steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.name, text: s.text })),
+  };
+}
+
+/** Breadcrumbs from [name, path] pairs, e.g. [["Home", "/"], ["Polaroid Stack", "/templates/t02-polaroid-stack"]]. */
+export function breadcrumbJsonLd(items: [name: string, path: string][]): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(([name, path], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: abs(path),
+    })),
+  };
+}
+
+/** Search engine verification tokens (public by design). Empty env vars print nothing. */
+export function verificationMetadata(): Metadata["verification"] {
+  const google = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+  const bing = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim();
+  if (!google && !bing) return undefined;
+  return {
+    ...(google ? { google } : {}),
+    ...(bing ? { other: { "msvalidate.01": bing } } : {}),
   };
 }

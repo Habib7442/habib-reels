@@ -12,6 +12,10 @@ export type TemplateInfo = {
   demoPhotos: string[];
   /** frame the gallery tile starts on (a good-looking frame, not the empty frame 0) */
   posterFrame: number;
+  /** what the template suits, for the template page copy, e.g. "outfit drops, lookbooks and shopping hauls" */
+  bestFor: string;
+  /** last time the template changed (YYYY-MM-DD), for the sitemap's lastmod */
+  updated: string;
 };
 
 /** The 4 photos we own (t01's). New templates share them until they get their own (prompts/more-templates.md). */
@@ -27,6 +31,8 @@ export const catalog: TemplateInfo[] = [
     maxPhotos: 12,
     demoPhotos: T01_PHOTOS,
     posterFrame: 70,
+    bestFor: "outfit drops, lookbooks, shopping hauls and style posts",
+    updated: "2026-11-22",
   },
   {
     id: "t02-polaroid-stack",
@@ -37,6 +43,8 @@ export const catalog: TemplateInfo[] = [
     maxPhotos: 12,
     demoPhotos: T01_PHOTOS,
     posterFrame: 105,
+    bestFor: "trip memories, birthdays, friends and family moments",
+    updated: "2026-12-19",
   },
   {
     id: "t03-window-zoom",
@@ -47,6 +55,8 @@ export const catalog: TemplateInfo[] = [
     maxPhotos: 12,
     demoPhotos: T01_PHOTOS,
     posterFrame: 62,
+    bestFor: "travel diaries, city walks, holidays and new places",
+    updated: "2026-12-19",
   },
   {
     id: "t04-shutter",
@@ -57,6 +67,8 @@ export const catalog: TemplateInfo[] = [
     maxPhotos: 12,
     demoPhotos: T01_PHOTOS,
     posterFrame: 63,
+    bestFor: "portfolios, product shots, interiors and clean editorial posts",
+    updated: "2026-12-19",
   },
   {
     id: "t05-quick-cuts",
@@ -67,6 +79,8 @@ export const catalog: TemplateInfo[] = [
     maxPhotos: 12,
     demoPhotos: T01_PHOTOS,
     posterFrame: 95,
+    bestFor: "weekend recaps, events, food and day-in-my-life posts",
+    updated: "2026-12-19",
   },
 ];
 

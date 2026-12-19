@@ -219,9 +219,11 @@ Render-per-day limits only matter once rendering costs money (paid tier). Change
 
 - `/`: landing + gallery (`?category=` filter, read inside `<Suspense>`)
 - `/templates`: redirects to `/#templates`
-- `/templates/[id]`: editor, preview and Download
+- `/templates/[id]`: editor, preview, Download, and a server-rendered "About this template" section (specs, steps, FAQ)
+- `/about`, `/privacy`: text pages. The privacy page must stay true (section 8).
+- `/llms.txt`, `/llms-full.txt`: plain-text summaries for AI crawlers, built from the catalog (`src/lib/llms.ts`)
 
-v1 has **no API routes**.
+v1 has **no API routes**. The `llms.txt` route handlers are the one exception: static text built at build time, with no input and no request-time work. SEO copy (definition, FAQs) lives once in `src/lib/seo.ts`, so the visible text and the JSON-LD never disagree.
 
 ---
 
