@@ -3,16 +3,17 @@ import { ArrowRight } from "lucide-react";
 import { TemplatePlayer } from "@/components/templates/template-player";
 import type { TemplateInfo } from "@/remotion/catalog";
 
-/** A live 9:16 preview. Hover (or keyboard focus) reveals name, photo count and "Use template". */
+/** A 9:16 preview that plays on hover/focus (desktop) or in the middle of the screen (touch). Hover also reveals name, photo count and "Use template". */
 export function TemplateTile({ template }: { template: TemplateInfo }) {
   return (
     <li className="flex flex-col gap-2">
       <Link
         href={`/templates/${template.id}`}
         aria-label={`${template.name}: use this template`}
+        data-preview-root
         className="group relative block overflow-hidden rounded-[10px] bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/60"
       >
-        <TemplatePlayer templateId={template.id} photos={template.demoPhotos} playWhenVisible initialFrame={template.posterFrame} />
+        <TemplatePlayer templateId={template.id} photos={template.demoPhotos} preview="gallery" initialFrame={template.posterFrame} />
         {/* the Player captures clicks; this layer keeps the whole tile a link */}
         <span className="absolute inset-0" aria-hidden />
         <span
