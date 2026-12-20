@@ -8,6 +8,8 @@ export const SITE_URL = "https://www.templatebook.site";
 export const SITE_NAME = "Templatebook";
 /** "templatebook.site", shown on share images (without www, it reads cleaner) */
 export const SITE_DOMAIN = new URL(SITE_URL).host.replace(/^www\./, "");
+/** The brand's Instagram account (prompts/instagram-link.md). Also listed as `sameAs` in the Organization schema. */
+export const INSTAGRAM_URL = "https://www.instagram.com/templatebook.site/";
 
 export const DEFAULT_TITLE = `${SITE_NAME} — Turn your photos into a video, free`;
 export const DEFAULT_DESCRIPTION =
@@ -154,6 +156,7 @@ export function organizationJsonLd(): Record<string, unknown> {
     url: SITE_URL,
     logo: LOGO_URL,
     description: DEFINITION,
+    sameAs: [INSTAGRAM_URL],
   };
 }
 

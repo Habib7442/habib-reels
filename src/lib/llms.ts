@@ -1,4 +1,4 @@
-import { DEFINITION, HOME_FAQ, HOW_TO_STEPS, SITE_NAME, abs } from "@/lib/seo";
+import { DEFINITION, HOME_FAQ, INSTAGRAM_URL, HOW_TO_STEPS, SITE_NAME, abs } from "@/lib/seo";
 import { templateFaq, templateSummary } from "@/components/templates/template-about";
 import { LIMITS } from "@/lib/limits";
 import { VIDEO, catalog } from "@/remotion/catalog";
@@ -34,6 +34,7 @@ export function llmsTxt(): string {
     `- [Home and template gallery](${abs("/")}): all templates, how it works and FAQ`,
     `- [About](${abs("/about")}): who makes ${SITE_NAME} and how it works`,
     `- [Privacy policy](${abs("/privacy")}): what data does and doesn't leave the device`,
+    `- [Instagram](${INSTAGRAM_URL}): new templates and example videos`,
     "",
     "## Optional",
     "",

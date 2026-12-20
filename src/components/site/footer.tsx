@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE_NAME } from "@/lib/seo";
+import { INSTAGRAM_URL, SITE_NAME } from "@/lib/seo";
 import { Logo } from "./logo";
 
 const LINKS = [
@@ -23,6 +23,16 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-ink underline-offset-4 hover:underline"
+              >
+                Instagram
+              </a>
+            </li>
           </ul>
         </nav>
         <p>© {SITE_NAME}</p>

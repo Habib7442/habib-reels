@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Footer } from "@/components/site/footer";
 import { JsonLd } from "@/components/site/json-ld";
 import { PageHeader, Prose } from "@/components/site/page-header";
-import { DEFINITION, abs, SITE_NAME, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { DEFINITION, INSTAGRAM_URL, abs, SITE_NAME, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { VIDEO, catalog } from "@/remotion/catalog";
 
 export const metadata: Metadata = pageMetadata({
@@ -63,6 +63,13 @@ export default function AboutPage() {
           <p>
             {SITE_NAME} is built and run by an independent developer. It&apos;s free to use. New templates are added over
             time; the <Link href="/#templates">template gallery</Link> always shows the latest.
+          </p>
+          <p>
+            Follow{" "}
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+              @templatebook.site on Instagram
+            </a>{" "}
+            for new templates and examples.
           </p>
         </Prose>
       </main>
