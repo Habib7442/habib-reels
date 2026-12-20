@@ -22,6 +22,10 @@ export type TemplateInfo = {
 const T01_PHOTOS = [1, 2, 3, 4].map((n) => `/assets/templates/t01-summer-grid/0${n}.jpg`);
 const T02_PHOTOS = [1, 2, 3, 4].map((n) => `/assets/templates/t02-polaroid-stack/0${n}.webp`);
 const T03_PHOTOS = [1, 2, 3, 4].map((n) => `/assets/templates/t03-window-zoom/0${n}.webp`);
+/** 3 of 4 so far (03, the sneaker shot, is still to come); Shutter needs only 3. */
+const T04_PHOTOS = [1, 2, 4].map((n) => `/assets/templates/t04-shutter/0${n}.webp`);
+/** Quick Cuts has no photos of its own yet: a mix from the Polaroid and Window Zoom sets (prompts/site-feedback-fixes.md). */
+const T05_PHOTOS = [T02_PHOTOS[0], T03_PHOTOS[2], T02_PHOTOS[3], T03_PHOTOS[3]];
 
 export const catalog: TemplateInfo[] = [
   {
@@ -67,7 +71,7 @@ export const catalog: TemplateInfo[] = [
     category: "Minimal",
     minPhotos: 3,
     maxPhotos: 12,
-    demoPhotos: T01_PHOTOS,
+    demoPhotos: T04_PHOTOS,
     posterFrame: 63,
     bestFor: "portfolios, product shots, interiors and clean editorial posts",
     updated: "2026-12-19",
@@ -79,7 +83,7 @@ export const catalog: TemplateInfo[] = [
     category: "Lifestyle",
     minPhotos: 4,
     maxPhotos: 12,
-    demoPhotos: T01_PHOTOS,
+    demoPhotos: T05_PHOTOS,
     posterFrame: 95,
     bestFor: "weekend recaps, events, food and day-in-my-life posts",
     updated: "2026-12-19",

@@ -10,10 +10,11 @@ export function SurpriseButton({ ids, className }: { ids: string[]; className?: 
   return (
     <button
       type="button"
+      title="Open a random template"
       onClick={() => router.push(`/templates/${ids[Math.floor(Math.random() * ids.length)]}`)}
       className={pill({ tone: "white", size: "md", className: `border border-border ${className ?? ""}` })}
     >
-      <Shuffle aria-hidden /> Surprise me
+      <Shuffle aria-hidden /> Random template
     </button>
   );
 }

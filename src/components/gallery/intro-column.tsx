@@ -22,7 +22,7 @@ export function IntroColumn() {
       </ul>
 
       <h1 className="mt-5 text-[36px] leading-[1.06] font-bold tracking-[-0.045em] text-ink sm:text-[44px] lg:text-[40px]">
-        Turn your images into a{" "}
+        Turn your photos into a reel{" "}
         <span className="relative isolate inline-block whitespace-nowrap">
           <svg
             aria-hidden
@@ -33,7 +33,7 @@ export function IntroColumn() {
             {/* flat hand-drawn highlighter swash */}
             <path d="M8 34 Q4 18 22 16 L380 8 Q398 8 396 26 L392 74 Q390 90 372 90 L24 96 Q6 96 8 80 Z" fill="var(--lemon)" />
           </svg>
-          sexy reel.
+          in a minute.
         </span>
       </h1>
       <p className="mt-4 max-w-[520px] text-base leading-relaxed text-muted-foreground">
